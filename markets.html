@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Все активы — курсы в реальном времени | Volta</title>
+<meta name="description" content="Живые курсы 100 криптовалют: цена, изменение за 24 часа, график за 7 дней и капитализация. Данные — CoinGecko API.">
+<link rel="canonical" href="https://volta-exchange.netlify.app/markets.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Volta">
+<meta property="og:title" content="Все активы — курсы в реальном времени | Volta">
+<meta property="og:description" content="Живые курсы 100 криптовалют: цена, изменение за 24 часа, график за 7 дней и капитализация.">
+<meta property="og:image" content="https://volta-exchange.netlify.app/assets/og/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://volta-exchange.netlify.app/markets.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Все активы — курсы в реальном времени | Volta">
+<meta name="twitter:image" content="https://volta-exchange.netlify.app/assets/og/share.png">
+<link rel="icon" type="image/svg+xml" href="assets/icons/logo-mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#05060a">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="icon-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol>
+<symbol id="icon-caret-down" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></symbol>
+<symbol id="icon-list" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol>
+<symbol id="icon-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <img src="assets/icons/logo-mark.svg" alt="" class="brand-mark" width="32" height="32">
+      Volta
+      <span class="demo-badge" title="Demo-проект для портфолио, реальных финансовых услуг не оказывает">Демо</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html#features">Возможности</a>
+      <a href="markets.html">Курсы</a>
+      <a href="index.html#security">Безопасность</a>
+      <a href="index.html#fees">Комиссии</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#" class="btn btn-ghost">Войти</a>
+      <a href="index.html#cta" class="btn btn-primary">
+        Создать аккаунт
+        <span class="btn-arrow"><svg class="icon"><use href="#icon-arrow-right"></use></svg></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Меню">
+        <svg class="icon icon-list"><use href="#icon-list"></use></svg>
+        <svg class="icon icon-x"><use href="#icon-x"></use></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html#features">Возможности</a>
+  <a href="markets.html">Курсы</a>
+  <a href="index.html#security">Безопасность</a>
+  <a href="index.html#fees">Комиссии</a>
+  <a href="index.html#faq">FAQ</a>
+  <a href="#" class="btn btn-ghost">Войти</a>
+  <a href="index.html#cta" class="btn btn-primary">Создать аккаунт</a>
+</div>
+
+<main>
+  <section class="hero" style="padding-bottom:48px">
+    <div class="wrap">
+      <div class="hero-copy" style="max-width:640px">
+        <h1 style="font-size:clamp(2rem,3.4vw,2.8rem)">Все активы</h1>
+        <p class="lede">100 криптовалют по капитализации. Цены и графики обновляются автоматически, источник — публичный API CoinGecko.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="market-panel glass reveal">
+        <div class="market-toolbar">
+          <div class="market-tabs" id="marketTabs">
+            <button class="is-active" data-filter="all">Все</button>
+            <button data-filter="gainers">Растут</button>
+            <button data-filter="losers">Падают</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="dd" id="currencyDropdown" data-value="usd">
+              <button type="button" class="dd-trigger" aria-label="Валюта отображения цен">
+                <span class="dd-value">$ USD</span>
+                <svg class="icon dd-caret"><use href="#icon-caret-down"></use></svg>
+              </button>
+              <ul class="dd-menu">
+                <li role="option" data-value="usd" aria-selected="true">$ USD</li>
+                <li role="option" data-value="eur">€ EUR</li>
+                <li role="option" data-value="rub">₽ RUB</li>
+                <li role="option" data-value="gbp">£ GBP</li>
+              </ul>
+            </div>
+            <input type="search" id="marketSearch" placeholder="Поиск по названию или тикеру" class="btn-ghost" style="height:42px;padding:0 18px;border-radius:999px;width:240px;background:var(--surface);border:1px solid var(--border);color:var(--text-primary)">
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="market-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Актив</th>
+                <th class="num">Цена</th>
+                <th class="num">24ч</th>
+                <th>7 дней</th>
+                <th class="num">Капитализация</th>
+              </tr>
+            </thead>
+            <tbody id="marketTableBody">
+              <tr><td colspan="6"><div class="market-skel" style="width:100%"></div></td></tr>
+              <tr><td colspan="6"><div class="market-skel" style="width:100%"></div></td></tr>
+              <tr><td colspan="6"><div class="market-skel" style="width:100%"></div></td></tr>
+              <tr><td colspan="6"><div class="market-skel" style="width:100%"></div></td></tr>
+              <tr><td colspan="6"><div class="market-skel" style="width:100%"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-disclaimer">
+      Это демоверсия сайта, созданная исключительно для портфолио. Volta — вымышленная криптобиржа: сайт не оказывает реальных финансовых услуг, не открывает счетов и не принимает средства. Автор не несёт ответственности за любые решения, принятые на основе представленной здесь информации. Котировки активов — настоящие, получены через публичный API CoinGecko.
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Volta. Демо-проект.</span>
+      <span><a href="privacy.html">Конфиденциальность</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/dropdown.js"></script>
+<script src="js/markets-page.js"></script>
+</body>
+</html>

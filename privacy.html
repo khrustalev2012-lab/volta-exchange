@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Политика конфиденциальности — Volta</title>
+<meta name="description" content="Политика обработки персональных данных концептуальной криптобиржи Volta. Демонстрационный документ для портфолио.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="assets/icons/logo-mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#05060a">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<style>
+  .legal { max-width: 760px; margin: 0 auto; padding: 160px 24px 120px; }
+  .legal h1 { margin-bottom: 12px; }
+  .legal .updated { font-size: 0.85rem; color: var(--text-tertiary); margin-bottom: 40px; }
+  .legal h2 { font-size: 1.3rem; margin: 40px 0 12px; }
+  .legal p, .legal li { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; margin-bottom: 12px; }
+  .legal ul { padding-left: 22px; }
+  .legal a.back { display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; color: var(--accent-strong); margin-bottom: 32px; }
+</style>
+</head>
+<body>
+
+<main class="legal">
+  <a href="index.html" class="back">← Вернуться на главную</a>
+  <h1>Политика конфиденциальности</h1>
+  <p class="updated">Демонстрационный документ · обновлено в 2026 году</p>
+
+  <p><strong>Это демоверсия сайта, созданная исключительно для портфолио.</strong> Volta — вымышленная криптобиржа: реальной регистрации, обработки платежей или хранения средств сайт не производит. Автор не несёт ответственности за любые решения, убытки или последствия, связанные с использованием материалов этого сайта. Этот документ — часть концепта и написан в жанре реального пользовательского соглашения, чтобы продемонстрировать полноту проработки продукта.</p>
+
+  <h2>1. Какие данные упоминаются в концепте</h2>
+  <p>В рамках демонстрационного сценария регистрации предполагается сбор: email, имени, страны проживания и документов для верификации личности (KYC). На реальном сайте-портфолио эти формы не отправляют данные на сервер.</p>
+
+  <h2>2. Котировки и внешние сервисы</h2>
+  <p>Раздел «Курсы» получает публичные рыночные данные напрямую из браузера через API <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko</a>. Запросы идут без авторизации и не передают персональные данные посетителя.</p>
+
+  <h2>3. Локальное хранение</h2>
+  <p>Для ускорения загрузки котировок сайт кэширует ответы API в <code>localStorage</code> браузера на короткое время. Эти данные не покидают устройство и не связаны с личностью посетителя.</p>
+
+  <h2>4. Cookies</h2>
+  <p>Сайт не использует аналитические или рекламные cookie-файлы.</p>
+
+  <h2>5. Контакты</h2>
+  <p>По вопросам, связанным с этим портфолио-проектом, можно обратиться через контакты, указанные в резюме автора.</p>
+</main>
+
+<script src="js/main.js"></script>
+</body>
+</html>

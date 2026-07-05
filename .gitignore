@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+
+# Local Claude Code session config (absolute local paths, not portable)
+.claude/
+
+# Reference material dropped in for development only — not part of the site
+github/

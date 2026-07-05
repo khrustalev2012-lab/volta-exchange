@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volta — криптобиржа нового поколения</title>
+<meta name="description" content="Volta — концептуальная криптобиржа: молниеносное исполнение ордеров, живые котировки 200+ активов и холодное хранение средств. Демо-проект для портфолио.">
+<link rel="canonical" href="https://volta-exchange.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Volta">
+<meta property="og:title" content="Volta — криптобиржа нового поколения">
+<meta property="og:description" content="Молниеносное исполнение ордеров, живые котировки 200+ активов и холодное хранение средств. Демо-проект для портфолио.">
+<meta property="og:image" content="https://volta-exchange.netlify.app/assets/og/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://volta-exchange.netlify.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Volta — криптобиржа нового поколения">
+<meta name="twitter:description" content="Молниеносное исполнение ордеров, живые котировки 200+ активов и холодное хранение средств. Демо-проект для портфолио.">
+<meta name="twitter:image" content="https://volta-exchange.netlify.app/assets/og/share.png">
+<link rel="icon" type="image/svg+xml" href="assets/icons/logo-mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#05060a">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="icon-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol>
+<symbol id="icon-arrow-up-right" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol>
+<symbol id="icon-arrows-left-right" viewBox="0 0 256 256"><path d="M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z"/></symbol>
+<symbol id="icon-caret-down" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></symbol>
+<symbol id="icon-chart-line-up" viewBox="0 0 256 256"><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0V156.69l50.34-50.35a8,8,0,0,1,11.32,0L128,132.69,180.69,80H160a8,8,0,0,1,0-16h40a8,8,0,0,1,8,8v40a8,8,0,0,1-16,0V91.31l-58.34,58.35a8,8,0,0,1-11.32,0L96,123.31l-56,56V200H224A8,8,0,0,1,232,208Z"/></symbol>
+<symbol id="icon-check-circle" viewBox="0 0 256 256"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol>
+<symbol id="icon-code" viewBox="0 0 256 256"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></symbol>
+<symbol id="icon-envelope-simple" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol>
+<symbol id="icon-globe" viewBox="0 0 256 256"><path d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm88,104a87.61,87.61,0,0,1-3.33,24H174.16a157.44,157.44,0,0,0,0-48h38.51A87.61,87.61,0,0,1,216,128ZM102,168H154a115.11,115.11,0,0,1-26,45A115.27,115.27,0,0,1,102,168Zm-3.9-16a140.84,140.84,0,0,1,0-48h59.88a140.84,140.84,0,0,1,0,48ZM40,128a87.61,87.61,0,0,1,3.33-24H81.84a157.44,157.44,0,0,0,0,48H43.33A87.61,87.61,0,0,1,40,128ZM154,88H102a115.11,115.11,0,0,1,26-45A115.27,115.27,0,0,1,154,88Zm52.33,0H170.71a135.28,135.28,0,0,0-22.3-45.6A88.29,88.29,0,0,1,206.37,88ZM107.59,42.4A135.28,135.28,0,0,0,85.29,88H49.63A88.29,88.29,0,0,1,107.59,42.4ZM49.63,168H85.29a135.28,135.28,0,0,0,22.3,45.6A88.29,88.29,0,0,1,49.63,168Zm98.78,45.6a135.28,135.28,0,0,0,22.3-45.6h35.66A88.29,88.29,0,0,1,148.41,213.6Z"/></symbol>
+<symbol id="icon-lightning" viewBox="0 0 256 256"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></symbol>
+<symbol id="icon-list" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol>
+<symbol id="icon-lock-key" viewBox="0 0 256 256"><path d="M128,112a28,28,0,0,0-8,54.83V184a8,8,0,0,0,16,0V166.83A28,28,0,0,0,128,112Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,128,152Zm80-72H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></symbol>
+<symbol id="icon-users-three" viewBox="0 0 256 256"><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></symbol>
+<symbol id="icon-wallet" viewBox="0 0 256 256"><path d="M216,64H56a8,8,0,0,1,0-16H192a8,8,0,0,0,0-16H56A24,24,0,0,0,32,56V184a24,24,0,0,0,24,24H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm0,128H56a8,8,0,0,1-8-8V78.63A23.84,23.84,0,0,0,56,80H216Zm-48-60a12,12,0,1,1,12,12A12,12,0,0,1,168,132Z"/></symbol>
+<symbol id="icon-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <img src="assets/icons/logo-mark.svg" alt="" class="brand-mark" width="32" height="32">
+      Volta
+      <span class="demo-badge" title="Demo-проект для портфолио, реальных финансовых услуг не оказывает">Демо</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">Возможности</a>
+      <a href="#markets">Курсы</a>
+      <a href="#security">Безопасность</a>
+      <a href="#fees">Комиссии</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#" class="btn btn-ghost">Войти</a>
+      <a href="#cta" class="btn btn-primary">
+        Создать аккаунт
+        <span class="btn-arrow"><svg class="icon"><use href="#icon-arrow-right"></use></svg></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Меню">
+        <svg class="icon icon-list"><use href="#icon-list"></use></svg>
+        <svg class="icon icon-x"><use href="#icon-x"></use></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#features">Возможности</a>
+  <a href="#markets">Курсы</a>
+  <a href="#security">Безопасность</a>
+  <a href="#fees">Комиссии</a>
+  <a href="#faq">FAQ</a>
+  <a href="#" class="btn btn-ghost">Войти</a>
+  <a href="#cta" class="btn btn-primary">Создать аккаунт</a>
+</div>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1>Торгуйте криптой<br>на скорости <em>молнии</em></h1>
+        <p class="lede">Исполнение ордеров за миллисекунды, глубокая ликвидность и живые котировки более 200 активов — на одной платформе.</p>
+        <div class="hero-actions">
+          <a href="#cta" class="btn btn-primary">
+            Создать аккаунт
+            <span class="btn-arrow"><svg class="icon"><use href="#icon-arrow-right"></use></svg></span>
+          </a>
+          <a href="#markets" class="btn btn-ghost">Смотреть курсы</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><b class="count-up" data-count="200" data-format="{n}+">0+</b><span>торговых активов</span></div>
+          <div class="hero-stat"><b class="mono count-up" data-count="0.02" data-decimals="2" data-format="{n}%">0,00%</b><span>комиссия мейкера</span></div>
+          <div class="hero-stat"><b>24/7</b><span>поддержка</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="ticker-card glass">
+          <div class="ticker-card-toolbar">
+            <div class="dd" id="heroCoinDropdown" data-value="bitcoin">
+              <button type="button" class="dd-trigger coin-trigger" aria-label="Выбрать актив">
+                <span class="dd-value"><img src="" alt="" id="heroCoinTriggerImg" width="18" height="18"><span id="heroCoinTriggerSym">BTC</span></span>
+                <svg class="icon dd-caret"><use href="#icon-caret-down"></use></svg>
+              </button>
+              <ul class="dd-menu" id="heroCoinMenu"></ul>
+            </div>
+            <div class="dd" id="currencyDropdown" data-value="usd">
+              <button type="button" class="dd-trigger" aria-label="Валюта отображения цен">
+                <span class="dd-value">$ USD</span>
+                <svg class="icon dd-caret"><use href="#icon-caret-down"></use></svg>
+              </button>
+              <ul class="dd-menu">
+                <li role="option" data-value="usd" aria-selected="true">$ USD</li>
+                <li role="option" data-value="eur">€ EUR</li>
+                <li role="option" data-value="rub">₽ RUB</li>
+                <li role="option" data-value="gbp">£ GBP</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ticker-card-head">
+            <div class="ticker-pair">
+              <img id="heroCoinImg" src="" alt="" width="28" height="28">
+              <div>
+                <b id="heroCoinName">—</b>
+                <span id="heroCoinSymbol" class="mono">—</span>
+              </div>
+            </div>
+            <div class="ticker-price">
+              <b id="heroCoinPrice" class="mono">—</b>
+              <span id="heroCoinChange" class="ticker-change mono">—</span>
+            </div>
+          </div>
+          <div class="ticker-chart"><canvas id="heroChart"></canvas></div>
+          <div class="ticker-row-list" id="heroMiniList">
+            <div class="ticker-row-mini"><div class="market-skel" style="width:100%"></div></div>
+            <div class="ticker-row-mini"><div class="market-skel" style="width:100%"></div></div>
+            <div class="ticker-row-mini"><div class="market-skel" style="width:100%"></div></div>
+          </div>
+          <div class="live-dot" style="margin-top:14px">Обновляется в реальном времени</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASSETS MARQUEE -->
+  <section class="assets-strip">
+    <div class="wrap">
+      <div class="marquee-label">Поддерживаемые активы · живые котировки CoinGecko</div>
+    </div>
+    <div class="marquee" id="assetsMarquee">
+      <div class="marquee-item"><div class="market-skel" style="width:120px"></div></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Возможности</div>
+        <h2>Инфраструктура для серьёзной торговли</h2>
+      </div>
+      <div class="bento">
+        <div class="bento-card span-2 row-2 accent reveal">
+          <div class="bento-visual"></div>
+          <div class="icon-wrap"><svg class="icon"><use href="#icon-lightning"></use></svg></div>
+          <h3>Молниеносное исполнение</h3>
+          <p>Матчинг-движок обрабатывает ордера за миллисекунды даже в моменты пиковой волатильности рынка.</p>
+        </div>
+        <div class="bento-card glass reveal">
+          <div class="icon-wrap"><svg class="icon"><use href="#icon-lock-key"></use></svg></div>
+          <h3>Холодное хранение</h3>
+          <p>98% средств пользователей хранится в офлайн-кошельках с мультиподписью.</p>
+        </div>
+        <div class="bento-card glass reveal">
+          <div class="icon-wrap"><svg class="icon"><use href="#icon-wallet"></use></svg></div>
+          <h3>200+ активов</h3>
+          <p>От BTC и ETH до новых токенов — всё на одном балансе, без лишних переводов.</p>
+        </div>
+        <div class="bento-card span-2 glass reveal">
+          <div class="icon-wrap"><svg class="icon"><use href="#icon-code"></use></svg></div>
+          <h3>Открытый API</h3>
+          <p>REST и WebSocket API для алготрейдинга, ботов и собственных дашбордов — с песочницей для тестов.</p>
+        </div>
+        <div class="bento-card glass reveal">
+          <div class="icon-wrap"><svg class="icon"><use href="#icon-globe"></use></svg></div>
+          <h3>Глобальный доступ</h3>
+          <p>Работаем в 40+ странах с локальными способами пополнения.</p>
+        </div>
+        <div class="bento-card glass reveal">
+          <div class="icon-wrap"><svg class="icon"><use href="#icon-chart-line-up"></use></svg></div>
+          <h3>Аналитика в реальном времени</h3>
+          <p>Глубина рынка, история сделок и графики прямо в интерфейсе биржи.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE MARKETS -->
+  <section class="section" id="markets">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Курсы в реальном времени</h2>
+        <p class="lede">Данные обновляются автоматически. Источник котировок — публичный API CoinGecko.</p>
+      </div>
+      <div class="market-panel glass reveal">
+        <div class="market-toolbar">
+          <div class="market-tabs" id="marketTabs">
+            <button class="is-active" data-filter="all">Все</button>
+            <button data-filter="gainers">Растут</button>
+            <button data-filter="losers">Падают</button>
+          </div>
+          <span class="live-dot">Live</span>
+        </div>
+        <div class="table-wrap">
+          <table class="market-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Актив</th>
+                <th class="num">Цена</th>
+                <th class="num">24ч</th>
+                <th>7 дней</th>
+                <th class="num">Капитализация</th>
+              </tr>
+            </thead>
+            <tbody id="marketTableBody">
+              <tr><td colspan="6"><div class="market-skel" style="width:100%"></div></td></tr>
+              <tr><td colspan="6"><div class="market-skel" style="width:100%"></div></td></tr>
+              <tr><td colspan="6"><div class="market-skel" style="width:100%"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="market-footer">
+          <a href="markets.html" class="btn btn-ghost">
+            Смотреть все активы
+            <span class="btn-arrow"><svg class="icon"><use href="#icon-arrow-right"></use></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONVERTER -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <h2>Сколько это в деньгах?</h2>
+        <p class="lede">Быстрый конвертер по текущему курсу — без регистрации.</p>
+      </div>
+      <div class="converter glass reveal">
+        <div class="converter-row">
+          <input type="number" id="calcCryptoAmount" class="converter-input" value="1" min="0" step="any" inputmode="decimal">
+          <div class="dd" id="calcCoinDropdown">
+            <button type="button" class="dd-trigger coin-trigger" aria-label="Выбрать актив">
+              <span class="dd-value"><img src="" alt="" id="calcCoinTriggerImg" width="18" height="18"><span id="calcCoinTriggerSym">BTC</span></span>
+              <svg class="icon dd-caret"><use href="#icon-caret-down"></use></svg>
+            </button>
+            <ul class="dd-menu" id="calcCoinMenu"></ul>
+          </div>
+        </div>
+        <div class="converter-sep">
+          <svg class="icon"><use href="#icon-arrows-left-right"></use></svg>
+        </div>
+        <div class="converter-row">
+          <input type="number" id="calcFiatAmount" class="converter-input" value="0" min="0" step="any" inputmode="decimal">
+          <div class="dd" id="calcCurrencyDropdown" data-value="usd">
+            <button type="button" class="dd-trigger" aria-label="Валюта результата">
+              <span class="dd-value">$ USD</span>
+              <svg class="icon dd-caret"><use href="#icon-caret-down"></use></svg>
+            </button>
+            <ul class="dd-menu">
+              <li role="option" data-value="usd" aria-selected="true">$ USD</li>
+              <li role="option" data-value="eur">€ EUR</li>
+              <li role="option" data-value="rub">₽ RUB</li>
+              <li role="option" data-value="gbp">£ GBP</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Начать торговать — три шага</h2>
+      </div>
+      <div class="steps">
+        <div class="step-card glass reveal">
+          <span class="step-num mono">01</span>
+          <h3>Регистрация</h3>
+          <p>Создайте аккаунт по email и подтвердите личность — это занимает пару минут.</p>
+        </div>
+        <div class="step-card glass reveal">
+          <span class="step-num mono">02</span>
+          <h3>Пополнение</h3>
+          <p>Внесите средства картой, переводом или криптовалютой — без скрытых комиссий.</p>
+        </div>
+        <div class="step-card glass reveal">
+          <span class="step-num mono">03</span>
+          <h3>Торговля</h3>
+          <p>Открывайте позиции на споте, следите за рынком и выводите прибыль в любой момент.</p>
+        </div>
+        <div class="step-card glass reveal">
+          <span class="step-num mono">04</span>
+          <h3>Вывод средств</h3>
+          <p>Выводите активы на внешний кошелёк или карту — обработка занимает до 30 минут.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOBILE APP -->
+  <section class="section">
+    <div class="wrap app-promo">
+      <div class="app-promo-copy reveal">
+        <h2>Торгуйте прямо с телефона</h2>
+        <p class="lede" style="margin-top:14px">Полный функционал веб-версии — ордера по рынку, лимитные заявки, живые графики — в приложении для iOS и Android. Позиция всегда под рукой.</p>
+        <div class="hero-actions" style="margin-top:28px">
+          <a href="#" class="btn btn-ghost">
+            <svg class="icon"><use href="#icon-arrow-up-right"></use></svg>
+            App Store
+          </a>
+          <a href="#" class="btn btn-ghost">
+            <svg class="icon"><use href="#icon-arrow-up-right"></use></svg>
+            Google Play
+          </a>
+        </div>
+      </div>
+      <div class="app-promo-visual reveal">
+        <img src="https://images.pexels.com/photos/28504954/pexels-photo-28504954.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Мобильное приложение Volta с живым графиком курса" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <!-- SECURITY -->
+  <section class="section" id="security">
+    <div class="wrap">
+      <div class="security glass with-photo reveal" style="--security-photo: url('https://images.pexels.com/photos/17323801/pexels-photo-17323801.jpeg?auto=compress&cs=tinysrgb&w=1600')">
+        <div>
+          <h2>Безопасность — не опция, а основа</h2>
+          <p class="lede" style="margin-top:14px">Volta построена так, будто взлом — вопрос времени. Поэтому у нас несколько независимых слоёв защиты.</p>
+          <ul class="security-list">
+            <li><svg class="icon"><use href="#icon-check-circle"></use></svg>Обязательная двухфакторная аутентификация</li>
+            <li><svg class="icon"><use href="#icon-check-circle"></use></svg>Страховой фонд на случай форс-мажора</li>
+            <li><svg class="icon"><use href="#icon-check-circle"></use></svg>Регулярные независимые аудиты кода</li>
+          </ul>
+        </div>
+        <div class="security-stats">
+          <div><b class="mono count-up" data-count="98" data-format="{n}%">0%</b><span>средств в холодном хранении</span></div>
+          <div><b class="mono count-up" data-count="100" data-format="{n}M ₽">0M ₽</b><span>страховой фонд</span></div>
+          <div><b class="mono">0</b><span>инцидентов с 2019 года</span></div>
+          <div><b class="mono">24/7</b><span>мониторинг угроз</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEES -->
+  <section class="section" id="fees">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Прозрачные комиссии</h2>
+        <p class="lede">Чем больше объём торгов за 30 дней — тем ниже ставка. Без скрытых платежей.</p>
+      </div>
+      <div class="fees-grid">
+        <div class="fee-card glass reveal">
+          <span class="tag">Базовый</span>
+          <div class="fee-rate mono">0.08%</div>
+          <p>Комиссия тейкера для объёма до 1 000 000 ₽ в месяц</p>
+          <ul>
+            <li><svg class="icon"><use href="#icon-check-circle"></use></svg>Спотовая торговля 200+ парами</li>
+            <li><svg class="icon"><use href="#icon-check-circle"></use></svg>Мгновенные депозиты</li>
+          </ul>
+        </div>
+        <div class="fee-card highlight glass reveal">
+          <span class="tag">Pro</span>
+          <div class="fee-rate mono">0.02%</div>
+          <p>Комиссия мейкера при объёме от 10 000 000 ₽ в месяц</p>
+          <ul>
+            <li><svg class="icon"><use href="#icon-check-circle"></use></svg>Доступ к API и алготрейдингу</li>
+            <li><svg class="icon"><use href="#icon-check-circle"></use></svg>Персональный менеджер</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFERRAL -->
+  <section class="section" id="referral">
+    <div class="wrap">
+      <div class="referral glass reveal">
+        <div>
+          <h2>Приглашайте друзей — зарабатывайте на их комиссиях</h2>
+          <p class="lede" style="margin-top:14px">Каждый приглашённый трейдер получает скидку на комиссию, а вы — процент с каждой его сделки. Без ограничения по числу рефералов и сроку выплат.</p>
+          <a href="#" class="btn btn-primary" style="margin-top:24px">
+            Получить реферальную ссылку
+            <span class="btn-arrow"><svg class="icon"><use href="#icon-arrow-right"></use></svg></span>
+          </a>
+        </div>
+        <div class="referral-stat">
+          <b class="mono count-up" data-count="40" data-format="{n}%">0%</b>
+          <span>от комиссии рефералов — пожизненно</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Отзывы</div>
+        <h2>Что говорят трейдеры</h2>
+      </div>
+      <div class="testimonials">
+        <div class="testimonial-card glass reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>«Перешёл с другой биржи ради скорости исполнения — и не прогадал. Заявки закрываются мгновенно даже в моменты сильных движений рынка.»</blockquote>
+          <div class="testimonial-author">
+            <img class="author-avatar" src="https://images.pexels.com/photos/12311572/pexels-photo-12311572.jpeg?auto=compress&cs=tinysrgb&w=120" alt="" width="40" height="40" loading="lazy">
+            <div><b>Дмитрий К.</b><span>Дей-трейдер</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card glass reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>«API документирован понятно, вебсокеты стабильны. Подключил бота за один вечер без единого звонка в поддержку.»</blockquote>
+          <div class="testimonial-author">
+            <img class="author-avatar" src="https://images.pexels.com/photos/38197025/pexels-photo-38197025.jpeg?auto=compress&cs=tinysrgb&w=120" alt="" width="40" height="40" loading="lazy">
+            <div><b>Анна С.</b><span>Разработчик торговых ботов</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card glass reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>«Комиссии реально ниже, чем я платил раньше, а холодное хранение снимает вопрос "а вдруг взломают".»</blockquote>
+          <div class="testimonial-author">
+            <img class="author-avatar" src="https://images.pexels.com/photos/9092311/pexels-photo-9092311.jpeg?auto=compress&cs=tinysrgb&w=120" alt="" width="40" height="40" loading="lazy">
+            <div><b>Максим П.</b><span>Частный инвестор</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <h2>Частые вопросы</h2>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item glass">
+          <button class="faq-q">Как быстро проходит верификация аккаунта?<svg class="icon"><use href="#icon-caret-down"></use></svg></button>
+          <div class="faq-a"><p>В большинстве случаев проверка документов занимает от 5 до 15 минут в рабочее время. Торговать с ограниченным лимитом можно сразу после регистрации.</p></div>
+        </div>
+        <div class="faq-item glass">
+          <button class="faq-q">Какие способы пополнения доступны?<svg class="icon"><use href="#icon-caret-down"></use></svg></button>
+          <div class="faq-a"><p>Банковская карта, СБП, банковский перевод и пополнение криптовалютой напрямую с внешнего кошелька — без ограничений по минимальной сумме.</p></div>
+        </div>
+        <div class="faq-item glass">
+          <button class="faq-q">Как устроено хранение средств?<svg class="icon"><use href="#icon-caret-down"></use></svg></button>
+          <div class="faq-a"><p>98% активов хранится в холодных мультиподписных кошельках, изолированных от сети. Горячий кошелёк используется только для операционной ликвидности и застрахован.</p></div>
+        </div>
+        <div class="faq-item glass">
+          <button class="faq-q">Есть ли мобильное приложение?<svg class="icon"><use href="#icon-caret-down"></use></svg></button>
+          <div class="faq-a"><p>Да, приложения для iOS и Android поддерживают весь функционал веб-версии, включая ордера по рынку и лимитные заявки.</p></div>
+        </div>
+        <div class="faq-item glass">
+          <button class="faq-q">Можно ли пользоваться API бесплатно?<svg class="icon"><use href="#icon-caret-down"></use></svg></button>
+          <div class="faq-a"><p>Базовый доступ к REST и WebSocket API включён в любой тариф. Расширенные лимиты запросов доступны на тарифе Pro.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="section" id="cta">
+    <div class="wrap">
+      <div class="cta-banner reveal">
+        <h2>Готовы начать торговать?</h2>
+        <p class="lede">Регистрация занимает меньше двух минут. Первая сделка — за вами.</p>
+        <div class="hero-actions">
+          <a href="#" class="btn btn-primary">
+            Создать аккаунт
+            <span class="btn-arrow"><svg class="icon"><use href="#icon-arrow-right"></use></svg></span>
+          </a>
+          <a href="markets.html" class="btn btn-ghost">Смотреть курсы</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-disclaimer">
+      Это демоверсия сайта, созданная исключительно для портфолио. Volta — вымышленная криптобиржа: сайт не оказывает реальных финансовых услуг, не открывает счетов и не принимает средства. Автор не несёт ответственности за любые решения, принятые на основе представленной здесь информации. Котировки активов — настоящие, получены через публичный API CoinGecko.
+    </div>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <img src="assets/icons/logo-mark.svg" alt="" class="brand-mark" width="32" height="32">
+          Volta
+        </a>
+        <p>Криптобиржа нового поколения: скорость, ликвидность и прозрачные условия для трейдеров любого уровня.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Telegram"><svg class="icon"><use href="#icon-envelope-simple"></use></svg></a>
+          <a href="#" aria-label="X"><svg class="icon"><use href="#icon-arrow-up-right"></use></svg></a>
+          <a href="#" aria-label="GitHub"><svg class="icon"><use href="#icon-code"></use></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Продукт</h4>
+        <ul>
+          <li><a href="#features">Возможности</a></li>
+          <li><a href="markets.html">Курсы</a></li>
+          <li><a href="#fees">Комиссии</a></li>
+          <li><a href="#security">Безопасность</a></li>
+          <li><a href="#referral">Реферальная программа</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Компания</h4>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="privacy.html">Конфиденциальность</a></li>
+          <li><a href="#">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Разработка</h4>
+        <ul>
+          <li><a href="#">Документация API</a></li>
+          <li><a href="#">Статус системы</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Volta. Демо-проект.</span>
+      <span>Данные о курсах — CoinGecko API</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3/lib/anime.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/dropdown.js"></script>
+<script src="js/market.js"></script>
+</body>
+</html>
